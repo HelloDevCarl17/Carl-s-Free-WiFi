@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="application-name" content="Carl's Free WiFi">
+    <meta name="description" content="Carl's Free WiFi Portal - Basura Mo, WiFi Mo. Recycle plastic bottles for free internet access.">
+    <meta name="keywords" content="free wifi, recycle, plastic bottles, environmental initiative, Prenza II, Marilao, Bulacan">
+    <meta name="author" content="Carl Xoos">
+    <meta name="theme-color" content="#667eea">
+    
+    <link rel="canonical" href="https://rezefreewifi.onrender.com">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rezefreewifi.onrender.com">
+    <meta property="og:title" content="Carl's Free WiFi - Basura Mo, WiFi Mo">
+    <meta property="og:description" content="Recycle plastic bottles for free internet access in Prenza II, Marilao, Bulacan. Turn your waste into WiFi!">
+    <meta property="og:image" content="https://rezefreewifi.onrender.com/logo.png">
+    <meta property="og:image:secure_url" content="https://rezefreewifi.onrender.com/logo.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Carl's Free WiFi Logo">
+    <meta property="og:site_name" content="Carl's Free WiFi">
+    <meta property="og:locale" content="en_PH">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://rezefreewifi.onrender.com">
+    <meta name="twitter:title" content="Carl's Free WiFi - Basura Mo, WiFi Mo">
+    <meta name="twitter:description" content="Recycle plastic bottles for free internet access in Prenza II, Marilao, Bulacan. Turn your waste into WiFi!">
+    <meta name="twitter:image" content="https://rezefreewifi.onrender.com/logo.png">
+    <meta name="twitter:image:alt" content="Carl's Free WiFi Logo">
+    
+    <title>Carl's Free WiFi Portal</title>
+    
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="manifest" href="site.webmanifest">
+    
+    <link rel="preload" as="image" href="logo.png" fetchpriority="high">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <aside class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-busy="true">
+        <div class="loading-content">
+            <figure class="loading-logo-wrapper">
+                <img src="logo.png" alt="Carl's WiFi Logo" class="loading-logo" id="loadingLogo" width="200" height="200" loading="eager" fetchpriority="high">
+            </figure>
+            <p class="loading-text" id="loadingText">Connecting to Carl's Free WiFi</p>
+        </div>
+    </aside>
+
+    <main class="container">
+        <article class="login-card">
+            <header class="header">
+                <figure class="logo-container">
+                    <img src="logo.png" alt="Carl's Free WiFi Logo" class="logo" id="mainLogo" width="120" height="120" loading="eager" fetchpriority="high">
+                </figure>
+                <h1 class="title">Carl's Free WiFi</h1>
+                <div class="marquee" aria-label="Basura Mo, WiFi Mo slogan">
+                    <span class="marquee-text" aria-hidden="true">Basura Mo, WiFi Mo! • Basura Mo, WiFi Mo! • Basura Mo, WiFi Mo! • Basura Mo, WiFi Mo! • Basura Mo, WiFi Mo! • Basura Mo, WiFi Mo! • </span>
+                </div>
+            </header>
+
+            <form class="form" id="loginForm" novalidate>
+                <div class="field">
+                    <label for="token" class="label">Token</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <input 
+                            type="text" 
+                            id="token" 
+                            class="input"
+                            placeholder="Enter your token"
+                            autocomplete="off"
+                            inputmode="numeric"
+                            maxlength="8"
+                            required
+                            aria-describedby="errorMsg"
+                        >
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password" class="label">Password</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="input input-password"
+                            placeholder="Enter your password"
+                            autocomplete="off"
+                            inputmode="numeric"
+                            maxlength="8"
+                            required
+                            aria-describedby="errorMsg"
+                        >
+                        <button type="button" class="toggle" id="toggleBtn" aria-label="Toggle password visibility" aria-pressed="false">
+                            <svg class="icon" id="iconShow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            <svg class="icon hidden" id="iconHide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                                <line x1="1" y1="1" x2="23" y2="23"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <output class="error" id="errorMsg" role="alert" aria-live="assertive"></output>
+
+                <button type="submit" class="submit">
+                    Connect to Free WiFi
+                </button>
+            </form>
+
+            <footer class="footer">
+                <p class="footer-main">Recycle plastic bottles for free internet access</p>
+                <address class="footer-sub">Prenza II, Marilao, Bulacan</address>
+            </footer>
+        </article>
+    </main>
+
+    <script type="module" src="index.js"></script>
+</body>
+</html>
