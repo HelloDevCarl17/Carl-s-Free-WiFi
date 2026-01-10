@@ -38,10 +38,10 @@ function togglePassword() {
 }
 
 function animateLogo() {
-    mainLogo.style.transform = 'scale(1.12)';
+    mainLogo.style.transform = 'scale(1.1)';
     setTimeout(() => {
         mainLogo.style.transform = '';
-    }, 300);
+    }, 280);
 }
 
 async function handleSubmit(e) {
@@ -89,7 +89,7 @@ async function handleSubmit(e) {
                 
                 setTimeout(() => {
                     window.location.href = 'dashboard.html';
-                }, 3000);
+                }, 2700);
             } else {
                 showError('Incorrect token or password. Please try again.');
             }
@@ -103,8 +103,8 @@ async function handleSubmit(e) {
 }
 
 function showError(message) {
-    tokenInput.style.background = 'linear-gradient(rgba(249, 248, 253, 0.7), rgba(249, 248, 253, 0.7)) padding-box, linear-gradient(135deg, rgba(255, 123, 165, 0.5), rgba(255, 123, 165, 0.5)) border-box';
-    passwordInput.style.background = 'linear-gradient(rgba(249, 248, 253, 0.7), rgba(249, 248, 253, 0.7)) padding-box, linear-gradient(135deg, rgba(255, 123, 165, 0.5), rgba(255, 123, 165, 0.5)) border-box';
+    tokenInput.style.background = 'linear-gradient(rgba(249, 248, 253, 0.72), rgba(249, 248, 253, 0.72)) padding-box, linear-gradient(135deg, rgba(255, 123, 165, 0.45), rgba(255, 123, 165, 0.45)) border-box';
+    passwordInput.style.background = 'linear-gradient(rgba(249, 248, 253, 0.72), rgba(249, 248, 253, 0.72)) padding-box, linear-gradient(135deg, rgba(255, 123, 165, 0.45), rgba(255, 123, 165, 0.45)) border-box';
     errorMsg.textContent = message;
     errorMsg.classList.add('show');
     tokenInput.classList.add('shake');
@@ -113,7 +113,7 @@ function showError(message) {
     setTimeout(() => {
         tokenInput.classList.remove('shake');
         passwordInput.classList.remove('shake');
-    }, 500);
+    }, 450);
 }
 
 function clearError() {

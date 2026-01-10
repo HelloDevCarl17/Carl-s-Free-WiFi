@@ -59,19 +59,19 @@ window.addEventListener('scroll', () => {
     const currentScrollY = window.pageYOffset;
     
     if (currentScrollY > 20) {
-        header.style.background = 'linear-gradient(135deg, rgba(253, 252, 255, 0.92) 0%, rgba(249, 248, 253, 0.92) 100%)';
-        header.style.borderBottomColor = 'rgba(107, 127, 232, 0.3)';
+        header.style.background = 'linear-gradient(135deg, rgba(253, 252, 255, 0.94) 0%, rgba(249, 248, 253, 0.94) 100%)';
+        header.style.borderBottomColor = 'rgba(107, 127, 232, 0.28)';
     } else {
-        header.style.background = 'linear-gradient(135deg, rgba(253, 252, 255, 0.85) 0%, rgba(249, 248, 253, 0.85) 100%)';
-        header.style.borderBottomColor = 'rgba(107, 127, 232, 0.18)';
+        header.style.background = 'linear-gradient(135deg, rgba(253, 252, 255, 0.88) 0%, rgba(249, 248, 253, 0.88) 100%)';
+        header.style.borderBottomColor = 'rgba(107, 127, 232, 0.16)';
     }
     
     lastScrollY = currentScrollY;
 }, { passive: true });
 
 const observerOptions = {
-    threshold: 0.2,
-    rootMargin: '0px 0px -100px 0px'
+    threshold: 0.18,
+    rootMargin: '0px 0px -80px 0px'
 };
 
 const fadeInObserver = new IntersectionObserver((entries) => {
@@ -101,7 +101,7 @@ if (heroStatsContainer) {
 
 function animateCounter(element) {
     const target = parseInt(element.getAttribute('data-target'));
-    const duration = 2200;
+    const duration = 2000;
     const frameRate = 1000 / 60;
     const totalFrames = Math.round(duration / frameRate);
     
@@ -137,7 +137,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         e.preventDefault();
         const headerHeight = header.offsetHeight;
         const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
-        const offsetPosition = targetPosition - headerHeight - 10;
+        const offsetPosition = targetPosition - headerHeight - 8;
 
         window.scrollTo({
             top: offsetPosition,
@@ -260,7 +260,7 @@ if (contactForm) {
             
             setTimeout(() => {
                 formFeedback.style.display = 'none';
-            }, 5000);
+            }, 4500);
             
         } catch (error) {
             console.error('Submission error:', error);
@@ -276,10 +276,10 @@ if (contactForm) {
 
 if (profileImage) {
     profileImage.addEventListener('click', () => {
-        profileImage.style.transform = 'scale(1.12)';
+        profileImage.style.transform = 'scale(1.1)';
         setTimeout(() => {
             profileImage.style.transform = '';
-        }, 400);
+        }, 360);
     });
 }
 

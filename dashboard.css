@@ -8,15 +8,15 @@
     --primary-blue: #6B7FE8;
     --primary-purple: #8A6DB7;
     --primary-pink: #E89FED;
-    --secondary-orange: #F591AA;
-    --secondary-green: #5ED4CC;
-    --secondary-red: #FF7BA5;
+    --accent-orange: #F591AA;
+    --accent-green: #5ED4CC;
+    --accent-red: #FF7BA5;
     --white: #FDFCFF;
     --bg-soft: #F9F8FD;
     --text: #242735;
     --text-medium: #3C3F52;
     --text-light: #575A6E;
-    --border: rgba(107, 127, 232, 0.2);
+    --border: rgba(107, 127, 232, 0.18);
 }
 
 html {
@@ -36,8 +36,8 @@ html {
 }
 
 body {
-    font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, rgba(107, 127, 232, 0.85) 0%, rgba(138, 109, 183, 0.85) 30%, rgba(232, 159, 237, 0.85) 60%, rgba(245, 145, 170, 0.85) 90%, rgba(255, 225, 155, 0.85) 100%);
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, rgba(107, 127, 232, 0.82) 0%, rgba(138, 109, 183, 0.82) 30%, rgba(232, 159, 237, 0.82) 60%, rgba(245, 145, 170, 0.82) 90%, rgba(255, 225, 155, 0.82) 100%);
     background-attachment: fixed;
     min-height: 100vh;
     display: flex;
@@ -52,40 +52,40 @@ body::before {
     content: '';
     position: fixed;
     inset: 0;
-    background: radial-gradient(circle at 20% 80%, rgba(107, 127, 232, 0.18) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(232, 159, 237, 0.18) 0%, transparent 50%);
+    background: radial-gradient(circle at 20% 80%, rgba(107, 127, 232, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(232, 159, 237, 0.15) 0%, transparent 50%);
     pointer-events: none;
     z-index: 0;
-    animation: subtleFloat 20s ease-in-out infinite;
+    animation: subtleFloat 18s ease-in-out infinite;
 }
 
 @keyframes subtleFloat {
     0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(10px, -10px); }
+    50% { transform: translate(8px, -8px); }
 }
 
 .loading-overlay {
     position: fixed;
     inset: 0;
-    background: linear-gradient(135deg, rgba(123, 140, 255, 0.92) 0%, rgba(139, 95, 207, 0.92) 25%, rgba(255, 159, 243, 0.92) 50%, rgba(255, 133, 179, 0.92) 75%, rgba(255, 229, 160, 0.92) 100%);
+    background: linear-gradient(135deg, rgba(123, 140, 255, 0.94) 0%, rgba(139, 95, 207, 0.94) 25%, rgba(255, 159, 243, 0.94) 50%, rgba(255, 133, 179, 0.94) 75%, rgba(255, 229, 160, 0.94) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 9999;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.7s cubic-bezier(0.25, 0.8, 0.25, 1), 
-                visibility 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+                visibility 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 }
 
 .loading-overlay::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
-    animation: pulse 2.5s ease-in-out infinite;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: pulse 2.2s ease-in-out infinite;
 }
 
 .loading-overlay.active {
@@ -99,26 +99,26 @@ body::before {
 }
 
 .loading-logo-wrapper {
-    margin-bottom: 2rem;
+    margin-bottom: 1.85rem;
 }
 
 .loading-logo {
-    width: 12.5rem;
-    height: 12.5rem;
+    width: 11.5rem;
+    height: 11.5rem;
     border-radius: 50%;
     object-fit: cover;
-    border: 0.5rem solid rgba(107, 127, 232, 0.4);
-    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 0.4rem solid rgba(107, 127, 232, 0.35);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     will-change: transform;
 }
 
 .loading-logo.spinning {
-    animation: logoSpin 3s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    animation: logoSpin 2.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 .loading-text {
     font-family: 'Clash Display', 'Outfit', sans-serif;
-    font-size: 1.625rem;
+    font-size: 1.575rem;
     font-weight: 700;
     color: #F9F8FD;
     letter-spacing: 0.01em;
@@ -126,73 +126,73 @@ body::before {
 }
 
 .loading-text.blink {
-    animation: blink 0.25s ease 0s 12;
+    animation: blink 0.24s ease 0s 11;
 }
 
 .container {
     width: 100%;
-    max-width: 30rem;
+    max-width: 29rem;
     position: relative;
     z-index: 1;
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .dashboard {
-    background: linear-gradient(135deg, rgba(253, 252, 255, 0.6) 0%, rgba(249, 248, 253, 0.6) 100%);
-    backdrop-filter: blur(40px) saturate(180%);
-    -webkit-backdrop-filter: blur(40px) saturate(180%);
-    border-radius: 2.75rem;
-    padding: 2.5rem 2.25rem;
-    border: 2px solid rgba(107, 127, 232, 0.15);
+    background: linear-gradient(135deg, rgba(253, 252, 255, 0.64) 0%, rgba(249, 248, 253, 0.64) 100%);
+    backdrop-filter: blur(32px) saturate(160%);
+    -webkit-backdrop-filter: blur(32px) saturate(160%);
+    border-radius: 2.5rem;
+    padding: 2.3rem 2.1rem;
+    border: 1.5px solid rgba(107, 127, 232, 0.14);
     position: relative;
-    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .dashboard:hover {
-    background: linear-gradient(135deg, rgba(253, 252, 255, 0.75) 0%, rgba(249, 248, 253, 0.75) 100%);
-    border-color: rgba(107, 127, 232, 0.35);
+    background: linear-gradient(135deg, rgba(253, 252, 255, 0.78) 0%, rgba(249, 248, 253, 0.78) 100%);
+    border-color: rgba(107, 127, 232, 0.3);
 }
 
 @media (max-width: 520px) {
     .container {
-        max-width: 28rem;
+        max-width: 27rem;
     }
     .dashboard {
-        padding: 2.125rem 1.875rem;
-        border-radius: 2.5rem;
+        padding: 2rem 1.85rem;
+        border-radius: 2.3rem;
     }
 }
 
 @media (max-width: 400px) {
     .container {
-        max-width: 26rem;
+        max-width: 25rem;
     }
     .dashboard { 
-        padding: 1.875rem 1.625rem; 
+        padding: 1.75rem 1.6rem; 
     }
 }
 
 .header {
     text-align: center;
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.6rem;
 }
 
 .title {
     font-family: 'Clash Display', 'Outfit', sans-serif;
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     font-weight: 700;
     background: linear-gradient(135deg, #6B7FE8 0%, #8A6DB7 50%, #E89FED 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.7rem;
     letter-spacing: -0.02em;
     line-height: 1.2;
-    animation: fadeDown 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.1s both;
+    animation: fadeDown 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
 }
 
 @media (max-width: 520px) {
-    .title { font-size: 1.375rem; }
+    .title { font-size: 1.35rem; }
 }
 
 .marquee {
@@ -202,54 +202,54 @@ body::before {
 
 .marquee-text {
     display: inline-block;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 700;
     background: linear-gradient(135deg, #8A6DB7 0%, #E89FED 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     white-space: nowrap;
-    animation: marquee 25s linear infinite;
+    animation: marquee 24s linear infinite;
     will-change: transform;
     letter-spacing: 0.02em;
 }
 
 .logo-container {
     text-align: center;
-    margin-bottom: 1.5rem;
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.2s both;
+    margin-bottom: 1.4rem;
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
 }
 
 .logo {
-    width: 5rem;
-    height: 5rem;
+    width: 4.85rem;
+    height: 4.85rem;
     border-radius: 50%;
     object-fit: cover;
-    border: 0.35rem solid rgba(107, 127, 232, 0.3);
-    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 0.32rem solid rgba(107, 127, 232, 0.28);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
     will-change: transform;
 }
 
 .logo:hover {
-    transform: scale(1.1);
+    transform: scale(1.08);
 }
 
 .logo:active {
-    transform: scale(1.05);
+    transform: scale(1.04);
 }
 
 @media (max-width: 520px) {
     .logo {
-        width: 4.5rem;
-        height: 4.5rem;
+        width: 4.4rem;
+        height: 4.4rem;
     }
 }
 
 @media (max-width: 400px) {
     .logo {
-        width: 4rem;
-        height: 4rem;
+        width: 3.95rem;
+        height: 3.95rem;
     }
 }
 
@@ -257,53 +257,53 @@ body::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
-    background: rgba(94, 212, 204, 0.1);
-    border: 2px solid rgba(94, 212, 204, 0.25);
-    border-radius: 1.25rem;
-    padding: 0.875rem 1.5rem;
-    margin-bottom: 1.5rem;
-    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.3s both;
+    gap: 0.7rem;
+    background: rgba(94, 212, 204, 0.09);
+    border: 1.5px solid rgba(94, 212, 204, 0.22);
+    border-radius: 1.15rem;
+    padding: 0.85rem 1.4rem;
+    margin-bottom: 1.4rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
 }
 
 .status:hover {
-    transform: scale(1.02);
-    background: rgba(94, 212, 204, 0.18);
-    border-color: rgba(94, 212, 204, 0.4);
+    transform: scale(1.015);
+    background: rgba(94, 212, 204, 0.16);
+    border-color: rgba(94, 212, 204, 0.36);
 }
 
 .status-icon {
-    width: 1.25rem;
-    height: 1.25rem;
-    color: var(--secondary-green);
-    animation: pulse 2s ease-in-out infinite;
+    width: 1.2rem;
+    height: 1.2rem;
+    color: var(--accent-green);
+    animation: pulse 1.9s ease-in-out infinite;
 }
 
 .status-text {
     font-family: 'Outfit', sans-serif;
-    font-size: 1rem;
+    font-size: 0.975rem;
     font-weight: 700;
-    color: var(--secondary-green);
+    color: var(--accent-green);
     letter-spacing: 0.01em;
 }
 
 .info {
     display: grid;
-    gap: 1rem;
-    margin-bottom: 1.75rem;
+    gap: 0.95rem;
+    margin-bottom: 1.6rem;
 }
 
 .info-item {
-    background: rgba(107, 127, 232, 0.06);
-    border: 2px solid rgba(107, 127, 232, 0.15);
-    border-radius: 1.25rem;
-    padding: 1rem 1.125rem;
+    background: rgba(107, 127, 232, 0.055);
+    border: 1.5px solid rgba(107, 127, 232, 0.14);
+    border-radius: 1.15rem;
+    padding: 0.95rem 1.05rem;
     display: flex;
     flex-direction: column;
-    gap: 0.375rem;
-    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.4s both;
+    gap: 0.35rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
     cursor: pointer;
 }
 
@@ -312,137 +312,137 @@ body::before {
 }
 
 .info-item.clicked {
-    transform: scale(1.04);
-    background: rgba(107, 127, 232, 0.12);
-    border-color: rgba(107, 127, 232, 0.35);
+    transform: scale(1.03);
+    background: rgba(107, 127, 232, 0.11);
+    border-color: rgba(107, 127, 232, 0.32);
 }
 
 .info-item:hover {
-    background: rgba(107, 127, 232, 0.1);
-    border-color: rgba(107, 127, 232, 0.25);
-    transform: scale(1.02);
+    background: rgba(107, 127, 232, 0.09);
+    border-color: rgba(107, 127, 232, 0.23);
+    transform: scale(1.015);
 }
 
 .info-label {
-    font-size: 0.6875rem;
+    font-size: 0.68rem;
     font-weight: 600;
     color: var(--text-light);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
 }
 
 .info-value {
     font-family: 'Outfit', sans-serif;
-    font-size: 0.875rem;
+    font-size: 0.865rem;
     font-weight: 600;
     color: var(--text);
     letter-spacing: 0.01em;
 }
 
 .timer-section {
-    margin-bottom: 1.75rem;
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.6s both;
+    margin-bottom: 1.6rem;
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both;
 }
 
 .timer-label {
-    font-size: 0.6875rem;
+    font-size: 0.68rem;
     font-weight: 600;
     color: var(--text-light);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     text-align: center;
-    margin-bottom: 1rem;
+    margin-bottom: 0.95rem;
 }
 
 .timer {
     display: flex;
     justify-content: center;
-    gap: 0.75rem;
+    gap: 0.7rem;
     margin: 0 auto;
     max-width: 100%;
 }
 
 .timer-box {
-    background: rgba(107, 127, 232, 0.08);
-    border: 2px solid rgba(107, 127, 232, 0.2);
-    border-radius: 1.25rem;
-    padding: 1.125rem 0.75rem;
+    background: rgba(107, 127, 232, 0.075);
+    border: 1.5px solid rgba(107, 127, 232, 0.18);
+    border-radius: 1.15rem;
+    padding: 1.05rem 0.7rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.4375rem;
+    gap: 0.4rem;
     flex: 1;
-    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
-    max-width: 5.5rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    max-width: 5.3rem;
     cursor: pointer;
 }
 
 .timer-box.clicked {
-    transform: scale(1.06);
-    background: rgba(107, 127, 232, 0.15);
-    border-color: rgba(107, 127, 232, 0.45);
+    transform: scale(1.05);
+    background: rgba(107, 127, 232, 0.14);
+    border-color: rgba(107, 127, 232, 0.42);
 }
 
 .timer-box:hover {
-    background: rgba(107, 127, 232, 0.12);
-    border-color: rgba(107, 127, 232, 0.32);
-    transform: scale(1.04);
+    background: rgba(107, 127, 232, 0.11);
+    border-color: rgba(107, 127, 232, 0.3);
+    transform: scale(1.03);
 }
 
 .timer-value {
     font-family: 'Clash Display', 'Outfit', sans-serif;
-    font-size: 1.75rem;
+    font-size: 1.7rem;
     font-weight: 700;
     color: var(--primary-blue);
     line-height: 1;
 }
 
 @media (max-width: 520px) {
-    .timer-value { font-size: 1.5rem; }
+    .timer-value { font-size: 1.48rem; }
 }
 
 @media (max-width: 400px) {
-    .timer-value { font-size: 1.375rem; }
+    .timer-value { font-size: 1.35rem; }
 }
 
 .timer-unit {
-    font-size: 0.625rem;
+    font-size: 0.615rem;
     font-weight: 600;
     color: var(--primary-blue);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
 }
 
 .btn {
     width: 100%;
-    padding: 1rem;
+    padding: 0.95rem;
     font-family: 'Outfit', sans-serif;
     font-size: 0.9375rem;
     font-weight: 600;
-    background: linear-gradient(135deg, rgba(255, 123, 165, 0.9) 0%, rgba(255, 90, 140, 0.9) 100%);
+    background: linear-gradient(135deg, rgba(255, 123, 165, 0.92) 0%, rgba(255, 90, 140, 0.92) 100%);
     color: var(--white);
     border: none;
-    border-radius: 1.25rem;
+    border-radius: 1.15rem;
     cursor: pointer;
-    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
-    margin-bottom: 1rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 0.95rem;
     position: relative;
     overflow: hidden;
     letter-spacing: 0.01em;
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.7s both;
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.7s both;
 }
 
 .btn::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 100%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 100%);
     opacity: 0;
-    transition: opacity 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn:hover {
-    transform: translateY(-3px) scale(1.02);
+    transform: translateY(-2px) scale(1.015);
     background: linear-gradient(135deg, rgba(255, 123, 165, 1) 0%, rgba(255, 90, 140, 1) 100%);
 }
 
@@ -451,11 +451,11 @@ body::before {
 }
 
 .btn:active {
-    transform: scale(0.98);
+    transform: scale(0.985);
 }
 
 .btn.paused {
-    background: linear-gradient(135deg, rgba(94, 212, 204, 0.9) 0%, rgba(61, 185, 176, 0.9) 100%);
+    background: linear-gradient(135deg, rgba(94, 212, 204, 0.92) 0%, rgba(61, 185, 176, 0.92) 100%);
 }
 
 .btn.paused:hover {
@@ -463,8 +463,8 @@ body::before {
 }
 
 .btn-portal {
-    background: linear-gradient(135deg, rgba(107, 127, 232, 0.9) 0%, rgba(138, 109, 183, 0.9) 50%, rgba(232, 159, 237, 0.9) 100%);
-    margin-bottom: 1.75rem;
+    background: linear-gradient(135deg, rgba(107, 127, 232, 0.92) 0%, rgba(138, 109, 183, 0.92) 50%, rgba(232, 159, 237, 0.92) 100%);
+    margin-bottom: 1.6rem;
     animation-delay: 0.8s;
 }
 
@@ -473,76 +473,76 @@ body::before {
 }
 
 .rates {
-    margin-bottom: 1.75rem;
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.9s both;
+    margin-bottom: 1.6rem;
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.9s both;
 }
 
 .rates-title {
     font-family: 'Clash Display', 'Outfit', sans-serif;
-    font-size: 1rem;
+    font-size: 0.975rem;
     font-weight: 700;
     color: var(--text);
     text-align: center;
-    margin-bottom: 1.125rem;
+    margin-bottom: 1.05rem;
     letter-spacing: -0.01em;
 }
 
 .rates-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
+    gap: 0.7rem;
 }
 
 .rate {
-    background: rgba(107, 127, 232, 0.06);
-    border: 2px solid rgba(107, 127, 232, 0.15);
-    border-radius: 1.25rem;
-    padding: 1.125rem 0.75rem;
+    background: rgba(107, 127, 232, 0.055);
+    border: 1.5px solid rgba(107, 127, 232, 0.14);
+    border-radius: 1.15rem;
+    padding: 1.05rem 0.7rem;
     text-align: center;
-    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
 }
 
 .rate.clicked {
-    transform: scale(1.06);
-    background: rgba(107, 127, 232, 0.12);
-    border-color: rgba(107, 127, 232, 0.35);
+    transform: scale(1.05);
+    background: rgba(107, 127, 232, 0.11);
+    border-color: rgba(107, 127, 232, 0.32);
 }
 
 .rate:hover {
-    background: rgba(107, 127, 232, 0.1);
-    border-color: rgba(107, 127, 232, 0.25);
-    transform: scale(1.04);
+    background: rgba(107, 127, 232, 0.09);
+    border-color: rgba(107, 127, 232, 0.23);
+    transform: scale(1.03);
 }
 
 .rate-number {
     font-family: 'Clash Display', 'Outfit', sans-serif;
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     font-weight: 700;
     color: var(--primary-blue);
-    margin-bottom: 0.375rem;
+    margin-bottom: 0.35rem;
     line-height: 1;
-    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .rate:hover .rate-number {
-    transform: scale(1.15);
+    transform: scale(1.12);
 }
 
 @media (max-width: 520px) {
-    .rate-number { font-size: 1.375rem; }
+    .rate-number { font-size: 1.35rem; }
 }
 
 .rate-label {
-    font-size: 0.6875rem;
+    font-size: 0.68rem;
     font-weight: 600;
     color: var(--text-light);
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.23rem;
 }
 
 .rate-value {
     font-family: 'Outfit', sans-serif;
-    font-size: 0.8125rem;
+    font-size: 0.8rem;
     font-weight: 600;
     color: var(--primary-blue);
     letter-spacing: 0.01em;
@@ -550,21 +550,21 @@ body::before {
 
 .footer {
     text-align: center;
-    padding-top: 1.75rem;
-    border-top: 2px solid var(--border);
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 1s both;
+    padding-top: 1.6rem;
+    border-top: 1.5px solid var(--border);
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) 1s both;
 }
 
 .footer-main {
-    font-size: 0.8125rem;
+    font-size: 0.8rem;
     color: var(--text-medium);
-    margin-bottom: 0.375rem;
+    margin-bottom: 0.35rem;
     line-height: 1.6;
     font-weight: 500;
 }
 
 .footer-sub {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 700;
     color: var(--primary-purple);
     letter-spacing: 0.01em;
@@ -578,7 +578,7 @@ body::before {
 
 @keyframes blink {
     0% { opacity: 1; }
-    50% { opacity: 0.35; }
+    50% { opacity: 0.32; }
     100% { opacity: 1; }
 }
 
@@ -588,8 +588,8 @@ body::before {
         transform: scale(1);
     }
     50% {
-        opacity: 0.85;
-        transform: scale(1.06);
+        opacity: 0.82;
+        transform: scale(1.05);
     }
 }
 
@@ -601,7 +601,7 @@ body::before {
 @keyframes fadeUp {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(26px);
     }
     to {
         opacity: 1;
@@ -612,7 +612,7 @@ body::before {
 @keyframes fadeDown {
     from {
         opacity: 0;
-        transform: translateY(-20px);
+        transform: translateY(-18px);
     }
     to {
         opacity: 1;

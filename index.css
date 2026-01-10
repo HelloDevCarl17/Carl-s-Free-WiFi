@@ -8,16 +8,16 @@
     --primary-blue: #6B7FE8;
     --primary-purple: #8A6DB7;
     --primary-pink: #E89FED;
-    --secondary-orange: #F591AA;
-    --secondary-green: #5ED4CC;
-    --secondary-red: #FF7BA5;
+    --accent-orange: #F591AA;
+    --accent-green: #5ED4CC;
+    --accent-red: #FF7BA5;
     --white: #FDFCFF;
     --bg-soft: #F9F8FD;
     --text: #242735;
     --text-medium: #3C3F52;
     --text-light: #575A6E;
     --text-lighter: #7A7D8F;
-    --border: rgba(107, 127, 232, 0.2);
+    --border: rgba(107, 127, 232, 0.18);
 }
 
 html {
@@ -36,8 +36,8 @@ html {
 }
 
 body {
-    font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, rgba(107, 127, 232, 0.85) 0%, rgba(138, 109, 183, 0.85) 25%, rgba(232, 159, 237, 0.85) 50%, rgba(245, 145, 170, 0.85) 75%, rgba(255, 225, 170, 0.85) 100%);
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, rgba(107, 127, 232, 0.82) 0%, rgba(138, 109, 183, 0.82) 25%, rgba(232, 159, 237, 0.82) 50%, rgba(245, 145, 170, 0.82) 75%, rgba(255, 225, 170, 0.82) 100%);
     background-attachment: fixed;
     min-height: 100vh;
     display: flex;
@@ -52,40 +52,40 @@ body::before {
     content: '';
     position: fixed;
     inset: 0;
-    background: radial-gradient(circle at 20% 80%, rgba(107, 127, 232, 0.2) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(232, 159, 237, 0.2) 0%, transparent 50%),
-                radial-gradient(circle at 50% 50%, rgba(245, 145, 170, 0.15) 0%, transparent 70%);
+    background: radial-gradient(circle at 20% 80%, rgba(107, 127, 232, 0.16) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(232, 159, 237, 0.16) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(245, 145, 170, 0.12) 0%, transparent 70%);
     pointer-events: none;
-    animation: subtleFloat 20s ease-in-out infinite;
+    animation: subtleFloat 18s ease-in-out infinite;
 }
 
 @keyframes subtleFloat {
     0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(10px, -10px); }
+    50% { transform: translate(8px, -8px); }
 }
 
 .loading-overlay {
     position: fixed;
     inset: 0;
-    background: linear-gradient(135deg, rgba(123, 140, 255, 0.92) 0%, rgba(139, 95, 207, 0.92) 25%, rgba(255, 159, 243, 0.92) 50%, rgba(255, 133, 179, 0.92) 75%, rgba(255, 229, 160, 0.92) 100%);
+    background: linear-gradient(135deg, rgba(123, 140, 255, 0.94) 0%, rgba(139, 95, 207, 0.94) 25%, rgba(255, 159, 243, 0.94) 50%, rgba(255, 133, 179, 0.94) 75%, rgba(255, 229, 160, 0.94) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 9999;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.7s cubic-bezier(0.25, 0.8, 0.25, 1), 
-                visibility 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+                visibility 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 }
 
 .loading-overlay::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
-    animation: pulse 2.5s ease-in-out infinite;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: pulse 2.2s ease-in-out infinite;
 }
 
 .loading-overlay.active {
@@ -99,26 +99,26 @@ body::before {
 }
 
 .loading-logo-wrapper {
-    margin-bottom: 2rem;
+    margin-bottom: 1.85rem;
 }
 
 .loading-logo {
-    width: 12.5rem;
-    height: 12.5rem;
+    width: 11.5rem;
+    height: 11.5rem;
     border-radius: 50%;
     object-fit: cover;
-    border: 0.5rem solid rgba(107, 127, 232, 0.4);
-    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 0.4rem solid rgba(107, 127, 232, 0.35);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     will-change: transform;
 }
 
 .loading-logo.spinning {
-    animation: logoSpin 3s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    animation: logoSpin 2.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 .loading-text {
     font-family: 'Clash Display', 'Outfit', sans-serif;
-    font-size: 1.625rem;
+    font-size: 1.575rem;
     font-weight: 700;
     color: #F9F8FD;
     letter-spacing: 0.01em;
@@ -126,127 +126,127 @@ body::before {
 }
 
 .loading-text.blink {
-    animation: blink 0.25s ease 0s 12;
+    animation: blink 0.24s ease 0s 11;
 }
 
 .container {
     width: 100%;
-    max-width: 30rem;
+    max-width: 29rem;
     position: relative;
     z-index: 1;
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .login-card {
-    background: linear-gradient(135deg, rgba(253, 252, 255, 0.6) 0%, rgba(249, 248, 253, 0.6) 100%);
-    backdrop-filter: blur(40px) saturate(180%);
-    -webkit-backdrop-filter: blur(40px) saturate(180%);
-    border-radius: 2.75rem;
-    padding: 2.75rem 2.5rem;
-    border: 2px solid rgba(107, 127, 232, 0.15);
+    background: linear-gradient(135deg, rgba(253, 252, 255, 0.64) 0%, rgba(249, 248, 253, 0.64) 100%);
+    backdrop-filter: blur(32px) saturate(160%);
+    -webkit-backdrop-filter: blur(32px) saturate(160%);
+    border-radius: 2.5rem;
+    padding: 2.5rem 2.3rem;
+    border: 1.5px solid rgba(107, 127, 232, 0.14);
     position: relative;
-    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .login-card:hover {
-    background: linear-gradient(135deg, rgba(253, 252, 255, 0.75) 0%, rgba(249, 248, 253, 0.75) 100%);
-    border-color: rgba(107, 127, 232, 0.35);
-    transform: translateY(-3px);
+    background: linear-gradient(135deg, rgba(253, 252, 255, 0.78) 0%, rgba(249, 248, 253, 0.78) 100%);
+    border-color: rgba(107, 127, 232, 0.3);
+    transform: translateY(-2px);
 }
 
 @media (max-width: 480px) {
     .login-card {
-        padding: 2.25rem 2rem;
-        border-radius: 2.5rem;
+        padding: 2.15rem 1.9rem;
+        border-radius: 2.3rem;
     }
 }
 
 .header {
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1.85rem;
 }
 
 .logo-container {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.35rem;
 }
 
 .logo {
-    width: 8.5rem;
-    height: 8.5rem;
+    width: 8.25rem;
+    height: 8.25rem;
     border-radius: 50%;
     object-fit: cover;
-    border: 0.5rem solid rgba(107, 127, 232, 0.3);
-    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 0.45rem solid rgba(107, 127, 232, 0.28);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
     will-change: transform;
 }
 
 .logo:hover {
-    transform: scale(1.1);
+    transform: scale(1.08);
 }
 
 .logo:active {
-    transform: scale(1.05);
+    transform: scale(1.04);
 }
 
 @media (max-width: 480px) {
     .logo {
-        width: 7.5rem;
-        height: 7.5rem;
+        width: 7.35rem;
+        height: 7.35rem;
     }
 }
 
 .title {
     font-family: 'Clash Display', 'Outfit', sans-serif;
-    font-size: 1.875rem;
+    font-size: 1.825rem;
     font-weight: 700;
     background: linear-gradient(135deg, #6B7FE8 0%, #8A6DB7 50%, #E89FED 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    margin-bottom: 1rem;
+    margin-bottom: 0.95rem;
     letter-spacing: -0.02em;
     line-height: 1.2;
-    animation: fadeDown 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.2s both;
+    animation: fadeDown 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both;
 }
 
 @media (max-width: 480px) {
     .title {
-        font-size: 1.625rem;
+        font-size: 1.575rem;
     }
 }
 
 .marquee {
     overflow: hidden;
     width: 100%;
-    margin-top: 0.875rem;
+    margin-top: 0.85rem;
 }
 
 .marquee-text {
     display: inline-block;
-    font-size: 0.8125rem;
+    font-size: 0.8rem;
     font-weight: 700;
     background: linear-gradient(135deg, #8A6DB7 0%, #E89FED 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     white-space: nowrap;
-    animation: marquee 25s linear infinite;
+    animation: marquee 24s linear infinite;
     will-change: transform;
     letter-spacing: 0.02em;
 }
 
 .form {
-    margin-bottom: 2rem;
+    margin-bottom: 1.85rem;
 }
 
 .field {
-    margin-bottom: 1.5rem;
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.3s both;
+    margin-bottom: 1.4rem;
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.25s both;
 }
 
 .field:last-of-type {
-    animation-delay: 0.4s;
+    animation-delay: 0.35s;
 }
 
 .label {
@@ -254,7 +254,7 @@ body::before {
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--text);
-    margin-bottom: 0.625rem;
+    margin-bottom: 0.6rem;
     letter-spacing: 0.01em;
 }
 
@@ -265,11 +265,11 @@ body::before {
 
 .input-icon {
     position: absolute;
-    left: 1rem;
+    left: 0.95rem;
     top: 50%;
     transform: translateY(-50%);
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 1.1rem;
+    height: 1.1rem;
     color: var(--text-lighter);
     pointer-events: none;
     z-index: 1;
@@ -277,50 +277,50 @@ body::before {
 
 .input {
     width: 100%;
-    padding: 1rem 1rem 1rem 3rem;
+    padding: 0.95rem 0.95rem 0.95rem 2.85rem;
     font-size: 0.9375rem;
     font-weight: 500;
-    border: 2px solid rgba(107, 127, 232, 0.15);
-    border-radius: 1.25rem;
-    background: rgba(249, 248, 253, 0.7);
+    border: 1.5px solid rgba(107, 127, 232, 0.14);
+    border-radius: 1.15rem;
+    background: rgba(249, 248, 253, 0.72);
     color: var(--text);
-    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     outline: none;
     font-family: 'Outfit', sans-serif;
 }
 
 .input-password {
-    padding-right: 3.75rem;
+    padding-right: 3.55rem;
 }
 
 .input:focus {
-    background: rgba(253, 252, 255, 0.9);
-    border-color: rgba(107, 127, 232, 0.5);
-    transform: scale(1.01);
+    background: rgba(253, 252, 255, 0.92);
+    border-color: rgba(107, 127, 232, 0.45);
+    transform: scale(1.008);
 }
 
 .input.error {
-    background: rgba(249, 248, 253, 0.7);
-    border-color: rgba(255, 123, 165, 0.5);
+    background: rgba(249, 248, 253, 0.72);
+    border-color: rgba(255, 123, 165, 0.45);
 }
 
 .input::placeholder {
     color: var(--text-lighter);
-    opacity: 0.65;
+    opacity: 0.62;
 }
 
 .toggle {
     position: absolute;
-    right: 1rem;
+    right: 0.95rem;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(107, 127, 232, 0.12);
+    background: rgba(107, 127, 232, 0.11);
     border: none;
-    border-radius: 0.625rem;
+    border-radius: 0.6rem;
     cursor: pointer;
-    padding: 0.5rem;
+    padding: 0.48rem;
     color: var(--primary-blue);
-    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -328,18 +328,18 @@ body::before {
 }
 
 .toggle:hover {
-    background: rgba(107, 127, 232, 0.18);
-    transform: translateY(-50%) scale(1.05);
+    background: rgba(107, 127, 232, 0.17);
+    transform: translateY(-50%) scale(1.04);
 }
 
 .toggle:active {
-    background: rgba(107, 127, 232, 0.24);
+    background: rgba(107, 127, 232, 0.22);
     transform: translateY(-50%) scale(0.98);
 }
 
 .icon {
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 1.1rem;
+    height: 1.1rem;
     display: block;
     transition: opacity 0.2s;
 }
@@ -349,15 +349,15 @@ body::before {
 }
 
 .error {
-    color: var(--secondary-red);
-    font-size: 0.8125rem;
+    color: var(--accent-red);
+    font-size: 0.8rem;
     font-weight: 600;
-    margin-top: 1.25rem;
-    margin-bottom: 1.25rem;
-    min-height: 1rem;
+    margin-top: 1.2rem;
+    margin-bottom: 1.2rem;
+    min-height: 0.95rem;
     opacity: 0;
-    transform: translateY(-0.375rem);
-    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform: translateY(-0.35rem);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     text-align: center;
     letter-spacing: 0.01em;
     display: flex;
@@ -372,33 +372,33 @@ body::before {
 
 .submit {
     width: 100%;
-    padding: 1.125rem;
+    padding: 1.05rem;
     font-family: 'Outfit', sans-serif;
     font-size: 0.9375rem;
     font-weight: 600;
-    background: linear-gradient(135deg, rgba(107, 127, 232, 0.9) 0%, rgba(138, 109, 183, 0.9) 50%, rgba(232, 159, 237, 0.9) 100%);
+    background: linear-gradient(135deg, rgba(107, 127, 232, 0.92) 0%, rgba(138, 109, 183, 0.92) 50%, rgba(232, 159, 237, 0.92) 100%);
     color: var(--white);
     border: none;
-    border-radius: 1.25rem;
+    border-radius: 1.15rem;
     cursor: pointer;
-    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
     letter-spacing: 0.01em;
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s both;
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.45s both;
 }
 
 .submit::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 100%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 100%);
     opacity: 0;
-    transition: opacity 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .submit:hover {
-    transform: translateY(-3px) scale(1.02);
+    transform: translateY(-2px) scale(1.015);
     background: linear-gradient(135deg, rgba(107, 127, 232, 1) 0%, rgba(138, 109, 183, 1) 50%, rgba(232, 159, 237, 1) 100%);
 }
 
@@ -407,26 +407,26 @@ body::before {
 }
 
 .submit:active {
-    transform: scale(0.98);
+    transform: scale(0.985);
 }
 
 .footer {
     text-align: center;
-    padding-top: 2rem;
-    border-top: 2px solid var(--border);
-    animation: fadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) 0.6s both;
+    padding-top: 1.85rem;
+    border-top: 1.5px solid var(--border);
+    animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.55s both;
 }
 
 .footer-main {
-    font-size: 0.8125rem;
+    font-size: 0.8rem;
     color: var(--text-medium);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
     line-height: 1.6;
     font-weight: 500;
 }
 
 .footer-sub {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 700;
     color: var(--primary-purple);
     letter-spacing: 0.02em;
@@ -434,7 +434,7 @@ body::before {
 }
 
 .shake {
-    animation: shake 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    animation: shake 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @keyframes logoSpin {
@@ -444,7 +444,7 @@ body::before {
 
 @keyframes blink {
     0% { opacity: 1; }
-    50% { opacity: 0.35; }
+    50% { opacity: 0.32; }
     100% { opacity: 1; }
 }
 
@@ -454,8 +454,8 @@ body::before {
         transform: scale(1);
     }
     50% {
-        opacity: 0.75;
-        transform: scale(1.08);
+        opacity: 0.72;
+        transform: scale(1.06);
     }
 }
 
@@ -466,14 +466,14 @@ body::before {
 
 @keyframes shake {
     0%, 100% { transform: translateX(0); }
-    10%, 30%, 50%, 70%, 90% { transform: translateX(-0.5rem); }
-    20%, 40%, 60%, 80% { transform: translateX(0.5rem); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-0.45rem); }
+    20%, 40%, 60%, 80% { transform: translateX(0.45rem); }
 }
 
 @keyframes fadeUp {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(26px);
     }
     to {
         opacity: 1;
@@ -484,7 +484,7 @@ body::before {
 @keyframes fadeDown {
     from {
         opacity: 0;
-        transform: translateY(-20px);
+        transform: translateY(-18px);
     }
     to {
         opacity: 1;

@@ -106,8 +106,8 @@ function updateTimerDisplay() {
     
     if (timerState.remainingSeconds <= 60 && timerState.remainingSeconds > 0) {
         timerBoxes.forEach(box => {
-            box.style.background = 'linear-gradient(rgba(255, 123, 165, 0.15), rgba(255, 123, 165, 0.15)) padding-box, linear-gradient(135deg, rgba(255, 123, 165, 0.5), rgba(255, 123, 165, 0.5)) border-box';
-            box.style.animation = 'pulse 1s ease-in-out infinite';
+            box.style.background = 'linear-gradient(rgba(255, 123, 165, 0.14), rgba(255, 123, 165, 0.14)) padding-box, linear-gradient(135deg, rgba(255, 123, 165, 0.45), rgba(255, 123, 165, 0.45)) border-box';
+            box.style.animation = 'pulse 0.95s ease-in-out infinite';
         });
     } else {
         timerBoxes.forEach(box => {
@@ -171,10 +171,10 @@ function togglePause() {
     pauseBtn.setAttribute('aria-pressed', timerState.paused);
     saveTimerState();
     
-    pauseBtn.style.transform = 'scale(1.03)';
+    pauseBtn.style.transform = 'scale(1.025)';
     setTimeout(() => {
         pauseBtn.style.transform = '';
-    }, 200);
+    }, 180);
 }
 
 function navigateToMain() {
@@ -186,21 +186,21 @@ function navigateToMain() {
     
     setTimeout(() => {
         window.location.href = 'main.html';
-    }, 3000);
+    }, 2700);
 }
 
 function animateLogo() {
-    mainLogo.style.transform = 'scale(1.12)';
+    mainLogo.style.transform = 'scale(1.1)';
     setTimeout(() => {
         mainLogo.style.transform = '';
-    }, 300);
+    }, 280);
 }
 
 function addClickEffect(element) {
     element.classList.add('clicked');
     setTimeout(() => {
         element.classList.remove('clicked');
-    }, 400);
+    }, 360);
 }
 
 document.querySelectorAll('.info-item').forEach(item => {
