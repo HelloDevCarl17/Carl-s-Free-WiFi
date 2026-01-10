@@ -2,27 +2,51 @@
   "name": "Carl's Free WiFi — Basura Mo, WiFi Mo",
   "short_name": "Carl's WiFi",
   "description": "Basura Mo, WiFi Mo — Recycle plastic bottles for free internet access in Prenza II, Marilao, Bulacan.",
-  "start_url": "/",
+  "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",
   "background_color": "#667eea",
   "theme_color": "#667eea",
-  "orientation": "portrait",
+  "orientation": "portrait-primary",
   "lang": "en-PH",
   "prefer_related_applications": false,
-
   "icons": [
     {
-      "src": "app.png",
+      "src": "/app.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     }
   ],
-
   "categories": [
     "utilities",
     "lifestyle",
     "environmental"
+  ],
+  "shortcuts": [
+    {
+      "name": "Login",
+      "short_name": "Login",
+      "description": "Login to Carl's Free WiFi",
+      "url": "/index.html",
+      "icons": [
+        {
+          "src": "/app.png",
+          "sizes": "512x512"
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "View your WiFi dashboard",
+      "url": "/dashboard.html",
+      "icons": [
+        {
+          "src": "/app.png",
+          "sizes": "512x512"
+        }
+      ]
+    }
   ]
 }

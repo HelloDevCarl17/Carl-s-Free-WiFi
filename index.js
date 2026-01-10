@@ -3,6 +3,18 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
 import { getDatabase, ref, get } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
 
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js')
+      .then((registration) => {
+        console.log('Service Worker registered:', registration.scope);
+      })
+      .catch((error) => {
+        console.log('Service Worker registration failed:', error);
+      });
+  });
+}
+
 const firebaseConfig = {
   apiKey: "AIzaSyAaZ0edelyKCcgdVa9BJD_EsU-mlnhWHS0",
   authDomain: "reze-48554.firebaseapp.com",
@@ -38,10 +50,10 @@ function togglePassword() {
 }
 
 function animateLogo() {
-    mainLogo.style.transform = 'scale(1.1)';
+    mainLogo.style.transform = 'scale(1.12)';
     setTimeout(() => {
         mainLogo.style.transform = '';
-    }, 280);
+    }, 300);
 }
 
 async function handleSubmit(e) {
@@ -88,8 +100,8 @@ async function handleSubmit(e) {
                 loadingText.classList.add('blink');
                 
                 setTimeout(() => {
-                    window.location.href = 'dashboard.html';
-                }, 2700);
+                    window.location.href = '/dashboard.html';
+                }, 3000);
             } else {
                 showError('Incorrect token or password. Please try again.');
             }
@@ -103,8 +115,8 @@ async function handleSubmit(e) {
 }
 
 function showError(message) {
-    tokenInput.style.background = 'linear-gradient(rgba(249, 248, 253, 0.72), rgba(249, 248, 253, 0.72)) padding-box, linear-gradient(135deg, rgba(255, 123, 165, 0.45), rgba(255, 123, 165, 0.45)) border-box';
-    passwordInput.style.background = 'linear-gradient(rgba(249, 248, 253, 0.72), rgba(249, 248, 253, 0.72)) padding-box, linear-gradient(135deg, rgba(255, 123, 165, 0.45), rgba(255, 123, 165, 0.45)) border-box';
+    tokenInput.style.background = 'linear-gradient(rgba(249, 248, 253, 0.7), rgba(249, 248, 253, 0.7)) padding-box, linear-gradient(135deg, rgba(255, 123, 165, 0.5), rgba(255, 123, 165, 0.5)) border-box';
+    passwordInput.style.background = 'linear-gradient(rgba(249, 248, 253, 0.7), rgba(249, 248, 253, 0.7)) padding-box, linear-gradient(135deg, rgba(255, 123, 165, 0.5), rgba(255, 123, 165, 0.5)) border-box';
     errorMsg.textContent = message;
     errorMsg.classList.add('show');
     tokenInput.classList.add('shake');
@@ -113,7 +125,7 @@ function showError(message) {
     setTimeout(() => {
         tokenInput.classList.remove('shake');
         passwordInput.classList.remove('shake');
-    }, 450);
+    }, 500);
 }
 
 function clearError() {
